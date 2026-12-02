@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="Split a bill and tip evenly, down to the last cent.">
+  <title>Penny Split · Bill splitter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="wordmark"><span class="coin" aria-hidden="true">¢</span><h1>Penny Split</h1></div>
+      <p>Split a bill and tip evenly, down to the last cent.</p>
+    </header>
+
+    <div class="calculator">
+      <section class="inputs" aria-labelledby="bill-heading">
+        <h2 id="bill-heading">Your bill</h2>
+        <label for="bill">Bill amount <span class="unit">USD</span></label>
+        <div class="field">
+          <span aria-hidden="true">$</span>
+          <input id="bill" type="text" inputmode="decimal" maxlength="18" value="42.50" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="pair">
+          <div>
+            <label for="tip">Tip</label>
+            <div class="field"><input id="tip" type="text" inputmode="decimal" maxlength="9" value="18" autocomplete="off" spellcheck="false"><span aria-hidden="true">%</span></div>
+          </div>
+          <div>
+            <label for="people">People</label>
+            <div class="field"><input id="people" type="text" inputmode="numeric" maxlength="9" value="3" autocomplete="off" spellcheck="false"></div>
+          </div>
+        </div>
+        <div class="presets" role="group" aria-label="Tip presets">
+          <button type="button" data-tip="0" aria-pressed="false">No tip</button>
+          <button type="button" data-tip="15" aria-pressed="false">15%</button>
+          <button type="button" data-tip="18" aria-pressed="true">18%</button>
+          <button type="button" data-tip="20" aria-pressed="false">20%</button>
+        </div>
+      </section>
+
+      <section class="receipt" aria-labelledby="split-heading">
+        <h2 id="split-heading">The split</h2>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="message" class="message" hidden></p>
+          <div id="result" hidden>
+            <p class="total-label">Total with tip</p>
+            <p id="total" class="total"></p>
+            <p id="tip-total" class="tip-total"></p>
+            <dl id="shares" aria-label="Payment per person"></dl>
+          </div>
+        </div>
+        <noscript>Enable JavaScript to calculate the split.</noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
